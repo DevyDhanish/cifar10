@@ -13,7 +13,6 @@ model_filepath = "cifar10_model.keras"
 
 FORCE_TRAINING = False
 
-
 (x_train, y_train), (x_test, y_test) = tf.keras.datasets.cifar10.load_data()
 
 
@@ -97,7 +96,7 @@ print(f"Test Accuracy: {test_accuracy * 100:.2f}%")
 # Predict an image
 img = 1
 
-pred = model.predict(x_test[img:img+1], verbose=0)
+pred = model.predict(x_test[img], verbose=0)
 
 predicted_class = np.argmax(pred[0])
 actual_class = y_test[img][0]
